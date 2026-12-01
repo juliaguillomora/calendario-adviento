@@ -6,10 +6,10 @@ const sorpresas = {
   4: "Vale por un masaje",
   5: "Calcetines",
   6: "Plan Navideño 💛",
-  7: "Taza🍵",
-  8: "Collage fotos ✨",
-  9: "Nose",
-  10: "Collage fotos ✨",
+  7: "Velita",
+  8: "Mascarilla facial",
+  9: "Collage fotos hilo rojo ✨",
+  10: "Taza",
   11: "Fondo de pantalla personalizado 🎄",
   12: "Tarjeta regalo",
   13: "Carta de 24 cosas que me encantan de ti 🎄",
@@ -36,8 +36,8 @@ const sellosDias = {
 };
 
 // 2. CONTROL DE FECHA (Modo pruebas activado simulando el día 4)
-const simularPruebas = true; // Ponlo en 'false' cuando quieras usar la fecha real de diciembre
-const diaSimulado = 4;
+const simularPruebas = true;
+const diaSimulado = 1;
 
 const fechaReal = new Date();
 // En JavaScript, diciembre es el mes 11 (enero = 0)
