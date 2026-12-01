@@ -1,6 +1,8 @@
-// 1. SORPRESAS DE CADA DÍA
 const sorpresas = {
-  1: "¡Día 1! Empezamos la cuenta atrás ✨",
+  1: {
+    texto: "¡Día 1! Empezamos la cuenta atrás.",
+    video: "sorpresa-dia-1.mp4"
+  },
   2: "Playlist Navideña 💛",
   3: "Receta + ingredientes 🎄",
   4: "Vale por un masaje",
@@ -35,7 +37,7 @@ const sellosDias = {
   6: "sello-6.png",
 };
 
-// 2. CONTROL DE FECHA (Modo pruebas activado simulando el día 4)
+// 2. CONTROL DE FECHA (Modo pruebas activado simulando el día 1)
 const simularPruebas = true;
 const diaSimulado = 1;
 
@@ -72,10 +74,30 @@ const modalTitulo = document.getElementById("modal-titulo");
 const modalMensaje = document.getElementById("modal-mensaje");
 const btnCerrar = document.getElementById("cerrar-modal");
 
+function cerrarModal() {
+  const videoActivo = modalMensaje.querySelector("video");
+  if (videoActivo) {
+    videoActivo.pause();
+  }
+  modal.classList.add("oculto");
+}
+
 function abrirCasilla(diaPulsado) {
   if (diaPulsado <= diaActual) {
+    const sorpresa = sorpresas[diaPulsado];
     modalTitulo.textContent = `Día ${diaPulsado}`;
-    modalMensaje.textContent = sorpresas[diaPulsado] || "¡Feliz Adviento! Aquí va tu sorpresa de hoy.";
+
+    if (typeof sorpresa === "object" && sorpresa !== null) {
+      modalMensaje.innerHTML = `
+        <p>${sorpresa.texto}</p>
+        <video controls playsinline style="width: 100%; border-radius: 10px; margin-top: 0.75rem;">
+          <source src="${sorpresa.video}" type="video/mp4">
+          Tu navegador no puede reproducir este vídeo.
+        </video>
+      `;
+    } else {
+      modalMensaje.textContent = sorpresa || `Sorpresa del día ${diaPulsado}`;
+    }
   } else {
     modalTitulo.textContent = "Alto ahí Chicharrón!!";
     modalMensaje.textContent = `Aún no se puede abrir el día ${diaPulsado} cotilla`;
@@ -83,9 +105,9 @@ function abrirCasilla(diaPulsado) {
   modal.classList.remove("oculto");
 }
 
-btnCerrar.addEventListener("click", () => modal.classList.add("oculto"));
+btnCerrar.addEventListener("click", cerrarModal);
 modal.addEventListener("click", (e) => {
-  if (e.target === modal) modal.classList.add("oculto");
+  if (e.target === modal) cerrarModal();
 });
 
 // 5. MÚSICA NAVIDEÑA (Botón activar/pausar)
