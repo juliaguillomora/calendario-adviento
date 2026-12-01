@@ -1,0 +1,151 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+  text-align: center;
+  padding: 2rem;
+  color: #ffffff;
+  background-image: url("fondo.jpeg");
+  background-size: 150% auto;
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  background-attachment: fixed;
+}
+
+header {
+ h1 {
+  font-family: "The Seasons", Georgia, serif;
+  color: #e17ea1;
+  font-size: 3.2rem;
+  font-weight: normal;
+}
+}
+
+#btn-musica {
+  margin-top: 0.4rem; /* Antes era 1rem; al bajarlo sube el botón */
+  padding: 0.5rem 1.2rem;
+  cursor: pointer;
+  border-radius: 25px;
+  border: 2px solid #e17ea1;
+  background-color: #3d251b;
+  color: #e17ea1;
+  font-weight: bold;
+  font-size: 0.95rem;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+#btn-musica:hover {
+  background-color: #e17ea1;
+  color: #3d251b;
+  transform: scale(1.05);
+}
+
+/* Cuadrícula de los 24 días más ancha */
+.grid-calendario {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 1rem auto 0; /* 2.5rem arriba, centrado a los lados, 0 abajo */
+}
+
+/* Casillas rosas con números en marrón */
+.dia {
+  background-color: #bb597b;
+  color: #3d251b;
+  font-size: 2rem;
+  font-weight: bold;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+/* Efecto al pasar el ratón por encima */
+.dia:hover .icono-dia {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
+
+.numero-dia {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+/* Ventana emergente (  ) */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.oculto {
+  display: none;
+}
+
+.modal-contenido {
+  background: white;
+  color: #000000;
+  font-family: "The Seasons", Georgia, serif;
+  padding: 2rem;
+  border-radius: 12px;
+  max-width: 400px;
+  width: 90%;
+  position: relative;
+}
+
+.cerrar {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Casilla cuando tiene un sello personalizado */
+.dia-sello {
+  background-color: transparent;
+  border-radius: 0;
+  height: auto;
+  padding: 0;
+  overflow: visible;
+}
+
+.dia-sello:hover {
+  background-color: transparent;
+  transform: scale(1.15);
+}
+
+/* El sello en sí, manteniendo proporción sin recortes */
+.imagen-sello {
+  width: 100%;
+  max-width: 135px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
+}
+
+.dia-doble {
+  grid-column: span 2;
+}
+
+.dia-doble .imagen-sello {
+  max-width: 260px; /* Súbelo o bájalo a tu gusto (ej. 240px o 300px) */
+  width: 100%;
+}

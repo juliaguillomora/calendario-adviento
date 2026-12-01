@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendario de Adviento</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Calendario Adviento Martu'26</h1>
+    <button id="btn-musica"> Activar música</button>
+    <audio id="audio-navidad" src="musica.mp3" loop></audio>
+  </header>
+
+  <main id="calendario" class="grid-calendario"></main>
+
+  <div id="modal" class="modal oculto">
+    <div class="modal-contenido">
+      <span id="cerrar-modal" class="cerrar">&times;</span>
+      <h2 id="modal-titulo">Día X</h2>
+      <p id="modal-mensaje">Aquí irá tu sorpresa o el aviso.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
