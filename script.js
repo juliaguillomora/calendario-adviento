@@ -3,20 +3,23 @@ const sorpresas = {
     texto: "¡Día 1! Empezamos la cuenta atrás.",
     video: "sorpresa-dia-1.mp4"
   },
-  2: "Playlist Navideña 💛",
+  2: {
+    texto: "Algo mejor que el Spotify Wrapped? no pero tu chucha quiere que escuches algo...",
+    enlace: "https://open.spotify.com/playlist/1llLKWMvzMjlJhVYq7Osr1?si=b0c7bcef77cb45ea"
+  },
   3: "Receta + ingredientes 🎄",
   4: "Vale por un masaje",
   5: "Calcetines",
   6: "Plan Navideño 💛",
-  7: "Velita",
+  7: "SIXSEVEN Velita",
   8: "Mascarilla facial",
   9: "Collage fotos hilo rojo ✨",
   10: "Taza",
   11: "Fondo de pantalla personalizado 🎄",
-  12: "Tarjeta regalo",
+  12: "Sudokujuego",
   13: "Carta de 24 cosas que me encantan de ti 🎄",
   14: "Tarjeta regalo ✨",
-  15: "Mini set de LEGO",
+  15: "Squishy",
   16: "Mascarilla facial 💛",
   17: "Juego o reto online",
   18: "Pin",
@@ -39,7 +42,7 @@ const sellosDias = {
 
 // 2. CONTROL DE FECHA (Modo pruebas activado simulando el día 1)
 const simularPruebas = true;
-const diaSimulado = 1;
+const diaSimulado = 2;
 
 const fechaReal = new Date();
 // En JavaScript, diciembre es el mes 11 (enero = 0)
@@ -88,13 +91,28 @@ function abrirCasilla(diaPulsado) {
     modalTitulo.textContent = `Día ${diaPulsado}`;
 
     if (typeof sorpresa === "object" && sorpresa !== null) {
-      modalMensaje.innerHTML = `
-        <p>${sorpresa.texto}</p>
-        <video controls playsinline style="width: 100%; border-radius: 10px; margin-top: 0.75rem;">
-          <source src="${sorpresa.video}" type="video/mp4">
-          Tu navegador no puede reproducir este vídeo.
-        </video>
-      `;
+      let contenidoHTML = `<p>${sorpresa.texto}</p>`;
+
+      if (sorpresa.video) {
+        contenidoHTML += `
+          <video controls playsinline style="width: 100%; border-radius: 10px; margin-top: 0.75rem;">
+            <source src="${sorpresa.video}" type="video/mp4">
+            Tu navegador no puede reproducir este vídeo.
+          </video>
+        `;
+      }
+
+      if (sorpresa.enlace) {
+        contenidoHTML += `
+          <p style="margin-top: 1rem;">
+            <a href="${sorpresa.enlace}" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 0.55rem 1.1rem; border-radius: 999px; background-color: #e17ea1; color: #fff; text-decoration: none; font-weight: bold;">
+              Escuchar playlist 🎧
+            </a>
+          </p>
+        `;
+      }
+
+      modalMensaje.innerHTML = contenidoHTML;
     } else {
       modalMensaje.textContent = sorpresa || `Sorpresa del día ${diaPulsado}`;
     }
