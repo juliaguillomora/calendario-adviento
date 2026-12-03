@@ -7,7 +7,10 @@ const sorpresas = {
     texto: "Algo mejor que el Spotify Wrapped? no pero tu chucha quiere que escuches algo...",
     enlace: "https://open.spotify.com/playlist/1llLKWMvzMjlJhVYq7Osr1?si=b0c7bcef77cb45ea"
   },
-  3: "Receta + ingredientes 🎄",
+  3: {
+    texto: "Hoy te he mentido, no he montado un belén, he montado 2.<br><br>He creado el belén oficial del Brownie Red Velvet Cheescake. Ya está todo preparado para que llegue mi ángel y que junto al caganet preparen el mejor brownie del universo😜.",
+    imagen: "belen-red-velvet.jpg"
+  },
   4: "Vale por un masaje",
   5: "Calcetines",
   6: "Plan Navideño 💛",
@@ -42,7 +45,7 @@ const sellosDias = {
 
 // 2. CONTROL DE FECHA (Modo pruebas activado simulando el día 1)
 const simularPruebas = true;
-const diaSimulado = 2;
+const diaSimulado = 3;
 
 const fechaReal = new Date();
 // En JavaScript, diciembre es el mes 11 (enero = 0)
@@ -102,6 +105,12 @@ function abrirCasilla(diaPulsado) {
         `;
       }
 
+      if (sorpresa.imagen) {
+        contenidoHTML += `
+          <img src="${sorpresa.imagen}" alt="Belén Brownie Red Velvet Cheesecake" class="imagen-zoom" style="width: 100%; max-height: 60vh; object-fit: contain; border-radius: 10px; margin-top: 0.75rem; cursor: zoom-in;">
+        `;
+      }
+
       if (sorpresa.enlace) {
         contenidoHTML += `
           <p style="margin-top: 1rem;">
@@ -112,7 +121,28 @@ function abrirCasilla(diaPulsado) {
         `;
       }
 
-      modalMensaje.innerHTML = contenidoHTML;
+     modalMensaje.innerHTML = contenidoHTML;
+
+      const imgModal = modalMensaje.querySelector(".imagen-zoom");
+      if (imgModal) {
+        let ampliada = false;
+        imgModal.addEventListener("click", (e) => {
+          e.stopPropagation();
+          ampliada = !ampliada;
+          if (ampliada) {
+            imgModal.style.transform = "scale(1.85)";
+            imgModal.style.transformOrigin = "center center";
+            imgModal.style.transition = "transform 0.25s ease";
+            imgModal.style.position = "relative";
+            imgModal.style.zIndex = "20";
+            imgModal.style.cursor = "zoom-out";
+          } else {
+            imgModal.style.transform = "scale(1)";
+            imgModal.style.zIndex = "";
+            imgModal.style.cursor = "zoom-in";
+          }
+        });
+      }
     } else {
       modalMensaje.textContent = sorpresa || `Sorpresa del día ${diaPulsado}`;
     }
