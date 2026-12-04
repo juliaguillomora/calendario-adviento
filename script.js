@@ -11,7 +11,7 @@ const sorpresas = {
     texto: "Hoy te he mentido, no he montado un belén, he montado 2.<br><br>He creado el belén oficial del Brownie Red Velvet Cheescake. Ya está todo preparado para que llegue mi ángel y que junto al caganet preparen el mejor brownie del universo😜.",
     imagen: "belen-red-velvet.jpg"
   },
-  4: "Vale por un masaje",
+  4: "Hasta el Grinch necesita descansar después de un largo viaje en tren, hoy toca sesión de Spa junto a un vale de un Masajito💚",
   5: "Calcetines",
   6: "Plan Navideño 💛",
   7: "SIXSEVEN Velita",
@@ -45,7 +45,7 @@ const sellosDias = {
 
 // 2. CONTROL DE FECHA (Modo pruebas activado simulando el día 1)
 const simularPruebas = true;
-const diaSimulado = 3;
+const diaSimulado = 4;
 
 const fechaReal = new Date();
 // En JavaScript, diciembre es el mes 11 (enero = 0)
