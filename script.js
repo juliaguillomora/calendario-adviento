@@ -12,7 +12,9 @@ const sorpresas = {
     imagen: "belen-red-velvet.jpg"
   },
   4: "Hasta el Grinch necesita descansar después de un largo viaje en tren, hoy toca sesión de Spa junto a un vale de un Masajito💚",
-  5: "Calcetines",
+  5: {
+    texto: "Hoy te toca ración doble de algo verde, blandito y apetecible mientras ves la tele. Suena a chuche verdad?💚<br><br><br><br><br><br>Nunca más vas a pasar frío en los pies en esta casa!!!"
+  },
   6: "Plan Navideño 💛",
   7: "SIXSEVEN Velita",
   8: "Mascarilla facial",
@@ -45,7 +47,7 @@ const sellosDias = {
 
 // 2. CONTROL DE FECHA (Modo pruebas activado simulando el día 1)
 const simularPruebas = true;
-const diaSimulado = 4;
+const diaSimulado = 5;
 
 const fechaReal = new Date();
 // En JavaScript, diciembre es el mes 11 (enero = 0)
