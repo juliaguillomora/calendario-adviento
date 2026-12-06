@@ -13,10 +13,15 @@ const sorpresas = {
   },
   4: "Hasta el Grinch necesita descansar después de un largo viaje en tren, hoy toca sesión de Spa junto a un vale de un Masajito💚",
   5: {
-    texto: "Hoy te toca ración doble de algo verde, blandito y apetecible mientras ves la tele. Suena a chuche verdad?💚<br><br><br><br><br><br>Nunca más vas a pasar frío en los pies en esta casa!!!"
+    texto: "Hoy te toca ración doble de algo verde, blandito y apetecible mientras ves la tele. Suena a chuche verdad?💚<br><br><br><br><br><br>Nunca más vas a pasar frío en los pies en esta casa!!! <br><br> SIX SEVEEEEN Aquí no hay nada que ver!",
+    imagen: "67grinch.png"
   },
-  6: "Plan Navideño 💛",
-  7: "SIXSEVEN Velita",
+  6: {
+    texto: "Hoy no te lo voy a poner tan fácil, el Grinch ha escondido tu regalo💚!! Tan solo ha dejado la siguiente pista: Si el regalo quieres encontrar, debajo del árbol has de mirar!"
+  },
+  7: {
+    texto: "Me has encontrado jejeje. Anda ve a la cama de Oreito, Me quedé dormido allí y me olvidé de llevarmelo💚"
+  },
   8: "Mascarilla facial",
   9: "Collage fotos hilo rojo ✨",
   10: "Taza",
@@ -43,11 +48,17 @@ const sellosDias = {
   4: "sello-4.png",
   5: "sello-5.png",
   6: "sello-6.png",
+  7: "sello-7.png",
+  8: "sello-8.png",
+  9: "sello-9.png",
+  10: "sello-10.png",
+  11: "sello-11.png",
+  12: "sello-12.png",
 };
 
 // 2. CONTROL DE FECHA (Modo pruebas activado simulando el día 1)
 const simularPruebas = true;
-const diaSimulado = 5;
+const diaSimulado = 7;
 
 const fechaReal = new Date();
 // En JavaScript, diciembre es el mes 11 (enero = 0)
@@ -60,7 +71,7 @@ const contenedorCalendario = document.getElementById("calendario");
 for (let i = 1; i <= 24; i++) {
   const casilla = document.createElement("div");
   casilla.classList.add("dia");
-  if (i === 6) {
+  if (i === 6 || i === 12) {
     casilla.classList.add("dia-doble");
   }
 
