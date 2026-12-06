@@ -14,7 +14,7 @@ const sorpresas = {
   4: "Hasta el Grinch necesita descansar después de un largo viaje en tren, hoy toca sesión de Spa junto a un vale de un Masajito💚",
   5: {
     texto: "Hoy te toca ración doble de algo verde, blandito y apetecible mientras ves la tele. Suena a chuche verdad?💚<br><br><br><br><br><br>Nunca más vas a pasar frío en los pies en esta casa!!! <br><br> SIX SEVEEEEN Aquí no hay nada que ver!",
-    imagen: "67grinch.png"
+    imagen: "67Grinch.png"
   },
   6: {
     texto: "Hoy no te lo voy a poner tan fácil, el Grinch ha escondido tu regalo💚!! Tan solo ha dejado la siguiente pista: Si el regalo quieres encontrar, debajo del árbol has de mirar!"
