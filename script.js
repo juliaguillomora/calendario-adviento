@@ -20,7 +20,7 @@ const sorpresas = {
     texto: "Hoy no te lo voy a poner tan fácil, el Grinch ha escondido tu regalo💚!! Tan solo ha dejado la siguiente pista: Si el regalo quieres encontrar, debajo del árbol has de mirar!"
   },
   7: {
-    texto: "Me has encontrado jejeje. Anda ve a la cama de Oreito, Me quedé dormido allí y me olvidé de llevarmelo💚"
+    texto: "Hoy antes de que te pongas a estudiar casa, te toca quemar todas esas malas energías y concetrarte a tope! Te amo"
   },
   8: "Mascarilla facial",
   9: "Collage fotos hilo rojo ✨",
