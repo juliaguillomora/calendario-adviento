@@ -22,7 +22,11 @@ const sorpresas = {
   7: {
     texto: "Hoy antes de que te pongas a estudiar casa, te toca quemar todas esas malas energías y concetrarte a tope! Te amo"
   },
-  8: "Mascarilla facial",
+ 8: {
+    texto: "Ni el Grinch puede cortar nuestro hilo rojo jejeje. Hoy te dejo un pedacito de nosotras para que lo guardes siempre contigo. ❤️🧵",
+    descarga: "hilo-rojo.jpg",
+    textoBoton: "Descargar foto ❤️"
+  },
   9: "Collage fotos hilo rojo ✨",
   10: "Taza",
   11: "Fondo de pantalla personalizado 🎄",
@@ -58,7 +62,7 @@ const sellosDias = {
 
 // 2. CONTROL DE FECHA (Modo pruebas activado simulando el día 1)
 const simularPruebas = true;
-const diaSimulado = 7;
+const diaSimulado = 8;
 
 const fechaReal = new Date();
 // En JavaScript, diciembre es el mes 11 (enero = 0)
@@ -129,6 +133,16 @@ function abrirCasilla(diaPulsado) {
           <p style="margin-top: 1rem;">
             <a href="${sorpresa.enlace}" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 0.55rem 1.1rem; border-radius: 999px; background-color: #e17ea1; color: #fff; text-decoration: none; font-weight: bold;">
               Escuchar playlist 🎧
+            </a>
+          </p>
+        `;
+      }
+
+      if (sorpresa.descarga) {
+        contenidoHTML += `
+          <p style="margin-top: 1rem;">
+            <a href="${sorpresa.descarga}" download="${sorpresa.descarga}" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 0.55rem 1.1rem; border-radius: 999px; background-color: #e17ea1; color: #fff; text-decoration: none; font-weight: bold;">
+              ${sorpresa.textoBoton || "Descargar foto ❤️"}
             </a>
           </p>
         `;
