@@ -27,10 +27,16 @@ const sorpresas = {
     descarga: "hilo-rojo.jpg",
     textoBoton: "Descargar foto ❤️"
   },
-  9: "Collage fotos hilo rojo ✨",
-  10: "Taza",
-  11: "Fondo de pantalla personalizado 🎄",
-  12: "Sudokujuego",
+  9: {
+    texto: "¡Sorpresa totalmente inesperada! Usted y yo vamos a disfrutar de un buen tablao en Granada juntas 💃🎶✨",
+    imagen: "flamenco-regalo.png"
+  },
+  10: "Alto ahí Chicharrón!!",
+  11: "Alto ahí Chicharrón!!",
+ 12: {
+    texto: "¡Día 12! Hoy toca resolver este puzle pregunta a pregunta para descubrir la imagen oculta 🧩✨ A ver cuánto tardas en completarlo pilla ...",
+    enlace: "https://puzzel.org/es/mystery-picture/play?p=-P8Phez7uptXHMgyBSy9"
+  },
   13: "Carta de 24 cosas que me encantan de ti 🎄",
   14: "Tarjeta regalo ✨",
   15: "Squishy",
@@ -62,7 +68,7 @@ const sellosDias = {
 
 // 2. CONTROL DE FECHA (Modo pruebas activado simulando el día 1)
 const simularPruebas = true;
-const diaSimulado = 8;
+const diaSimulado = 11;
 
 const fechaReal = new Date();
 // En JavaScript, diciembre es el mes 11 (enero = 0)
@@ -128,11 +134,12 @@ function abrirCasilla(diaPulsado) {
         `;
       }
 
-      if (sorpresa.enlace) {
+     if (sorpresa.enlace) {
+        const textoEnlace = sorpresa.textoEnlace || (diaPulsado === 2 ? "Escuchar playlist 🎧" : "Abrir sorpresa ✨");
         contenidoHTML += `
           <p style="margin-top: 1rem;">
             <a href="${sorpresa.enlace}" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 0.55rem 1.1rem; border-radius: 999px; background-color: #e17ea1; color: #fff; text-decoration: none; font-weight: bold;">
-              Escuchar playlist 🎧
+              ${textoEnlace}
             </a>
           </p>
         `;
