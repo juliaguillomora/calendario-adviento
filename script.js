@@ -32,7 +32,7 @@ const sorpresas = {
     imagen: "flamenco-regalo.png"
   },
   10: {
-    texto: "¡Día 10! Porque eres *"Mi notificación favorita"* 📱❤️",
+    texto: "¡Día 10! Porque eres mi notificación favorita 📱❤️",
     enlace: "https://canva.link/rz30c92y1w6lsv5",
     textoEnlace: "Ver presentación 💌"
   },
@@ -72,7 +72,7 @@ const sellosDias = {
 
 // 2. CONTROL DE FECHA (Modo pruebas activado simulando el día 1)
 const simularPruebas = true;
-const diaSimulado = 11;
+const diaSimulado = 10;
 
 const fechaReal = new Date();
 // En JavaScript, diciembre es el mes 11 (enero = 0)
