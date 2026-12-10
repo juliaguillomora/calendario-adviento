@@ -31,7 +31,11 @@ const sorpresas = {
     texto: "¡Sorpresa totalmente inesperada! Usted y yo vamos a disfrutar de un buen tablao en Granada juntas 💃🎶✨",
     imagen: "flamenco-regalo.png"
   },
-  10: "Alto ahí Chicharrón!!",
+  10: {
+    texto: "¡Día 10! Porque eres *"Mi notificación favorita"* 📱❤️",
+    enlace: "https://canva.link/rz30c92y1w6lsv5",
+    textoEnlace: "Ver presentación 💌"
+  },
   11: "Alto ahí Chicharrón!!",
  12: {
     texto: "¡Día 12! Hoy toca resolver este puzle pregunta a pregunta para descubrir la imagen oculta 🧩✨ A ver cuánto tardas en completarlo pilla ...",
