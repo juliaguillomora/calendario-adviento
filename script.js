@@ -72,7 +72,7 @@ const sellosDias = {
 
 // 2. CONTROL DE FECHA (Modo pruebas activado simulando el día 1)
 const simularPruebas = true;
-const diaSimulado = 10;
+const diaSimulado = 12;
 
 const fechaReal = new Date();
 // En JavaScript, diciembre es el mes 11 (enero = 0)
