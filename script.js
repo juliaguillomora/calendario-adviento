@@ -41,7 +41,12 @@ const sorpresas = {
     texto: "¡Día 12! Hoy toca resolver este puzle pregunta a pregunta para descubrir la imagen oculta 🧩✨ A ver cuánto tardas en completarlo pilla ...",
     enlace: "https://puzzel.org/es/mystery-picture/play?p=-P8Phez7uptXHMgyBSy9"
   },
-  13: "Carta de 24 cosas que me encantan de ti 🎄",
+  13: {
+    texto: "¡Día 13! Te he diseñado un fondo de pantalla nuevo para el móvil 📱✨<br><br>Espero que te guste mucho mucho",
+    imagen: "fondopantallamarchu.jpg",
+    descarga: "fondopantallamarchu.jpg",
+    textoBoton: "Descargar fondo 📱"
+  },
   14: "Tarjeta regalo ✨",
   15: "Squishy",
   16: "Mascarilla facial 💛",
@@ -68,11 +73,17 @@ const sellosDias = {
   10: "sello-10.png",
   11: "sello-11.png",
   12: "sello-12.png",
+  13: "sello-13.png",
+  14: "sello-14.png",
+  15: "sello-15.png",
+  16: "sello-16.png",
+  17: "sello-17.png",
+  18: "sello-18.png",
 };
 
 // 2. CONTROL DE FECHA (Modo pruebas activado simulando el día 1)
 const simularPruebas = true;
-const diaSimulado = 12;
+const diaSimulado = 13;
 
 const fechaReal = new Date();
 // En JavaScript, diciembre es el mes 11 (enero = 0)
@@ -85,7 +96,7 @@ const contenedorCalendario = document.getElementById("calendario");
 for (let i = 1; i <= 24; i++) {
   const casilla = document.createElement("div");
   casilla.classList.add("dia");
-  if (i === 6 || i === 12) {
+  if (i === 6 || i === 12 || i === 14) {
     casilla.classList.add("dia-doble");
   }
 
