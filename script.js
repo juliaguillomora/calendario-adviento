@@ -47,7 +47,11 @@ const sorpresas = {
     descarga: "fondopantallamarchu.jpg",
     textoBoton: "Descargar fondo 📱"
   },
-  14: "Tarjeta regalo ✨",
+ 14: {
+    texto: "¡Día 14! Se acabaron las excusas para no cogerme las llamadas cada mañana ⏰ Aquí tienes tu alarma personalizada oficial. Descárgatela y póntela de tono ya mismo:",
+    descarga: "Alarmapersonalizada.MP3",
+    textoBoton: "Descargar alarma ⏰"
+  },
   15: "Squishy",
   16: "Mascarilla facial 💛",
   17: "Juego o reto online",
@@ -83,7 +87,7 @@ const sellosDias = {
 
 // 2. CONTROL DE FECHA (Modo pruebas activado simulando el día 1)
 const simularPruebas = true;
-const diaSimulado = 13;
+const diaSimulado = 14;
 
 const fechaReal = new Date();
 // En JavaScript, diciembre es el mes 11 (enero = 0)
