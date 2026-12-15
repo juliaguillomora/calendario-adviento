@@ -52,7 +52,11 @@ const sorpresas = {
     descarga: "Alarmapersonalizada.MP3",
     textoBoton: "Descargar alarma ⏰"
   },
-  15: "Squishy",
+  15: {
+    texto: "¡Día 15!🎡🎲",
+    enlace: "cita-ruleta.png",
+    textoEnlace: "Ver instrucciones 🔍"
+  },
   16: "Mascarilla facial 💛",
   17: "Juego o reto online",
   18: "Pin",
@@ -87,7 +91,7 @@ const sellosDias = {
 
 // 2. CONTROL DE FECHA (Modo pruebas activado simulando el día 1)
 const simularPruebas = true;
-const diaSimulado = 14;
+const diaSimulado = 15;
 
 const fechaReal = new Date();
 // En JavaScript, diciembre es el mes 11 (enero = 0)
