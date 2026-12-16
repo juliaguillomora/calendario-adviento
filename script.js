@@ -57,7 +57,11 @@ const sorpresas = {
     enlace: "cita-ruleta.png",
     textoEnlace: "Ver instrucciones 🔍"
   },
-  16: "Mascarilla facial 💛",
+  16: {
+    texto: "¡Día 16! Hoy tienes barra libre de cocina a mi costa 🍽️✨<br><br>Abre tu vale, elige entrantes, plato fuerte, postre y día, y mándame la comanda para que la chef se ponga a trabajar.",
+    enlace: "vale-cena.html",
+    textoEnlace: "Abrir vale por una cena 🍽️"
+  },
   17: "Juego o reto online",
   18: "Pin",
   19: "NOSE",
@@ -91,7 +95,7 @@ const sellosDias = {
 
 // 2. CONTROL DE FECHA (Modo pruebas activado simulando el día 1)
 const simularPruebas = true;
-const diaSimulado = 15;
+const diaSimulado = 16;
 
 const fechaReal = new Date();
 // En JavaScript, diciembre es el mes 11 (enero = 0)

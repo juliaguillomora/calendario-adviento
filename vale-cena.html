@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vale por una cena</title>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#f8dce3;--papel:#fff8f0;--tinta:#4a2c22;--azul:#7b4632;--limon:#f4b6c6;--suave:#86605a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--fondo:#2a1712;--papel:#3b231c;--tinta:#fdeee8;--azul:#f4b6c6;--suave:#dcbab2;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.5 Karla,sans-serif;padding:24px 14px}
+main{max-width:520px;margin:auto;background:var(--papel);border:3px double var(--azul);border-radius:180px 180px 12px 12px;padding:64px 22px 28px}
+h1,h2{font-family:"Young Serif",serif;font-weight:400;text-align:center}
+h1{font-size:2.2rem;line-height:1.15;margin:0 0 8px;color:var(--azul)}
+h2{font-size:1.35rem;margin:32px 0 2px}
+p{text-align:center;color:var(--suave);margin:0 0 12px}
+label.plato{display:block;position:relative;padding:12px 14px;margin:8px 0;border:1px solid transparent;border-bottom-color:#8885;border-radius:10px;cursor:pointer}
+label.plato input{position:absolute;opacity:0}
+label.plato b{display:block;font-family:"Young Serif",serif;font-weight:400;font-size:1.08rem}
+label.plato span{color:var(--suave);font-size:.93rem}
+label.plato:has(:checked){background:var(--limon);color:#4a2c22;border-color:#4a2c22}
+label.plato:has(:checked) span{color:#4a2c22}
+label.plato:has(:focus-visible){outline:3px solid var(--azul)}
+input[type=date]{display:block;margin:0 auto;padding:10px;font:inherit;border-radius:8px;border:1px solid var(--azul);background:var(--papel);color:var(--tinta)}
+button{display:block;width:100%;margin-top:24px;padding:14px;border:0;border-radius:40px;background:#7b4632;color:#fff;font:700 1.05rem Karla,sans-serif;cursor:pointer}
+#ticket{margin-top:20px;padding:18px;border:2px dashed var(--azul);border-radius:12px;text-align:center;white-space:pre-line}
+#ticket a{display:inline-block;margin-top:12px;color:var(--azul);font-weight:700}
+</style>
+</head>
+<body>
+<main>
+  <h1>Vale por una cena<br>hecha por mí</h1>
+  <p>Elige lo que te apetezca. El chef obedece.</p>
+
+  <h2>Para empezar</h2>
+  <p>Elige hasta dos</p>
+  <label class="plato"><input type="checkbox" name="entrante" value="Croquetas de pato teriyaki"><b>Croquetas de pato teriyaki</b><span>Crujientes por fuera, con un viaje a Japón y al VOLTERETAA.</span></label>
+  <label class="plato"><input type="checkbox" name="entrante" value="Marineras murcianas"><b>Marineras murcianas</b><span>Rosquilla, ensaladilla y anchoa. La tierra manda.</span></label>
+  <label class="plato"><input type="checkbox" name="entrante" value="Sepia a la plancha"><b>Sepia a la plancha</b><span>Con ajo, aceitico, perejil y pan pa mojar.</span></label>
+
+  <h2>El plato fuerte</h2>
+  <p>Solo uno (se puede repetir otro día)</p>
+  <label class="plato"><input type="radio" name="principal" value="Sushi casero"><b>Sushi casero</b><span>Se puede intentar con paciencia y mucho amor pero no prometo nada.</span></label>
+  <label class="plato"><input type="radio" name="principal" value="Ñoquis de la casa"><b>Ñoquis de la casa</b><span>Los que sabes que me salen muy ricos con algo extra.</span></label>
+  <label class="plato"><input type="radio" name="principal" value="Tacos mexicanos"><b>Tacos mexicanos</b><span>A ver si no te manchas pillina.</span></label>
+  <label class="plato"><input type="radio" name="principal" value="Hamburguesa"><b>La hamburguesa</b><span>Nunca falla.</span></label>
+  <label class="plato"><input type="radio" name="principal" value="Pizza"><b>La pizza</b><span>Tú pones los ingredientes, yo las manos guiñito.</span></label>
+
+  <h2>El final feliz</h2>
+  <p>Solo uno</p>
+  <label class="plato"><input type="radio" name="postre" value="Tarta de queso y pistacho"><b>Tarta de queso y pistacho</b><span>Booof.</span></label>
+  <label class="plato"><input type="radio" name="postre" value="Brownie de chocolate"><b>Brownie de chocolate</b><span>Booof X2.</span></label>
+
+  <h2>¿Qué día?</h2>
+  <input type="date" id="fecha" aria-label="Fecha de la cena">
+  <button type="button" id="reservar">Reservar mesa</button>
+  <div id="ticket" role="status" hidden></div>
+</main>
+<script>
+const entrantes = [...document.querySelectorAll('[name=entrante]')];
+entrantes.forEach(c => c.addEventListener('change', () => {
+  if (entrantes.filter(x => x.checked).length > 2) c.checked = false;
+}));
+
+document.getElementById('reservar').addEventListener('click', () => {
+  const ticket = document.getElementById('ticket');
+  const ent = entrantes.filter(x => x.checked).map(x => x.value);
+  const principal = document.querySelector('[name=principal]:checked');
+  const postre = document.querySelector('[name=postre]:checked');
+  const fecha = document.getElementById('fecha').value;
+  ticket.hidden = false;
+  if (!ent.length || !principal || !postre || !fecha) {
+    ticket.textContent = 'Falta algo: elige un entrante, un plato fuerte, un postre y el día.';
+    return;
+  }
+  const dia = new Date(fecha + 'T12:00').toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'});
+  const texto = `Reserva para el ${dia}\n${ent.join(' + ')}\n${principal.value}\n${postre.value}`;
+  ticket.textContent = '¡Mesa reservada! ❤️\n\n' + texto + '\n';
+  const correoChef = 'julia.guillomora@gmail.com';
+  const asuntoTexto = `Comanda de cena: ${dia}`;
+  const asunto = encodeURIComponent(asuntoTexto);
+  const cuerpo = encodeURIComponent(texto);
+
+  const enlaceMailto = document.createElement('a');
+  enlaceMailto.href = `mailto:${correoChef}?subject=${asunto}&body=${cuerpo}`;
+  enlaceMailto.textContent = 'Abrir app de correo';
+
+  const enlaceGmail = document.createElement('a');
+  enlaceGmail.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(correoChef)}&su=${asunto}&body=${cuerpo}`;
+  enlaceGmail.target = '_blank';
+  enlaceGmail.rel = 'noopener noreferrer';
+  enlaceGmail.textContent = 'Abrir en Gmail web';
+
+  const botonCopiar = document.createElement('button');
+  botonCopiar.type = 'button';
+  botonCopiar.textContent = 'Copiar comanda';
+  botonCopiar.style.marginTop = '12px';
+  botonCopiar.addEventListener('click', async () => {
+    const mensajeCopia = `${asuntoTexto}\n\n${texto}`;
+    try {
+      await navigator.clipboard.writeText(mensajeCopia);
+      botonCopiar.textContent = '¡Comanda copiada!';
+    } catch {
+      botonCopiar.textContent = 'Selecciona y copia el texto de arriba';
+    }
+  });
+
+  ticket.append(enlaceMailto, document.createElement('br'), enlaceGmail, botonCopiar);
+});
+</script>
+</body>
+</html>
