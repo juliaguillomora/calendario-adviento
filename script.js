@@ -62,7 +62,10 @@ const sorpresas = {
     enlace: "vale-cena.html",
     textoEnlace: "Abrir vale por una cena 🍽️"
   },
-  17: "Juego o reto online",
+ 17: {
+    texto: "!Día 17¡ Estoy segura que 2027 va a ser un año increíble tan solo porque voy a estar contigo. Cuando pienso en todo lo que hemos hecho este año, solo me sale una sonrisa y se me inunda la mente de recuerdos bonitos y superfelices, desde vivir juntas cual matrimonio hasta el viaje de Bilbao hasta simplemente estar contigo cualquier día en cualquier momento. No puedo desear nada mejor en la vida. Y esque esto es lo que me encanta de estar contigo, que simplemente estando juntas, pintando en la playa o haciendo cualquier tontería,  me hace inmensamente FELIZ. Igualmente, le tengo qeu decir señorita que también disfruto de PLANAZOS, por eso  para este 2027, te dejo un pequeño bingo que espero cumplir juntas este nuevo año. Te amo muchisimo.",
+    imagen: "bingo.png"
+  },
   18: "Pin",
   19: "NOSE",
   20: "Entrada de cine",
@@ -95,7 +98,7 @@ const sellosDias = {
 
 // 2. CONTROL DE FECHA (Modo pruebas activado simulando el día 1)
 const simularPruebas = true;
-const diaSimulado = 16;
+const diaSimulado = 17;
 
 const fechaReal = new Date();
 // En JavaScript, diciembre es el mes 11 (enero = 0)
