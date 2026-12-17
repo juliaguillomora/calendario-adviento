@@ -110,6 +110,16 @@ header {
   position: relative;
 }
 
+.modal {
+  overflow-y: auto;
+}
+
+.modal-contenido {
+  max-height: 85vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 .cerrar {
   position: absolute;
   top: 10px;
