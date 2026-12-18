@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sopa de letras</title>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8dce3;color:#4a2c22;font:16px/1.4 Karla,sans-serif;padding:20px 8px;text-align:center}
+main{max-width:480px;margin:auto;background:#fff8f0;border:3px double #7b4632;border-radius:20px;padding:20px 8px}
+h1{font-family:"Young Serif",serif;font-weight:400;color:#7b4632;margin:0 0 4px}
+#grid{display:grid;grid-template-columns:repeat(14,1fr);gap:2px;margin:14px 0;user-select:none;touch-action:manipulation}
+#grid button{aspect-ratio:1;border:0;border-radius:6px;background:#fff;color:#4a2c22;font:700 clamp(11px,3.6vw,17px) Karla,sans-serif;padding:0;cursor:pointer}
+#grid button.sel{background:#f4b6c6;outline:2px solid #7b4632}
+#grid button.ok{background:#7b4632;color:#fff8f0}
+#grid.fin button:not(.ok){background:#f4b6c6;color:#4a2c22}
+#grid.fin button.ok{opacity:.35}
+#lista{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0;padding:0;list-style:none}
+#lista li{background:#f8dce3;border-radius:20px;padding:3px 10px;font-size:.9rem}
+#lista li.hecho{text-decoration:line-through;opacity:.5}
+#fin{font-family:"Young Serif",serif;color:#7b4632;margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Sopa de letras</h1>
+  <p>Toca la primera y la última letra de cada palabra.</p>
+  <div id="grid"></div>
+  <ul id="lista"></ul>
+  <p id="fin" role="status"></p>
+</main>
+<script>
+const N = 14;
+const filas = ["IJUSTINTEAMOLO", "VUAHCNOCESTOID", "ECHURROSEANPDP", "QUELPLAYALEIGE", "OUEMANACULOSNL", "RRESIDENCIATWO", "EOABLIBISPAAET", "ORSOMBRADARCYI", "BTNIPPADELEHHC", "ILOQHAYESCOOCA", "CCHICHARRONNND", "EIDOESUSHINEIL", "PDCALENDARIORI", "AOESPILCENCEGX"];
+const palabras = ["OREO", "RESIDENCIA", "PISTACHO", "PADEL", "CHURRO", "GRINCH", "SOMBR", "JUSTINTEAMO", "PELOTICA", "CALENDARIO", "CHICHARRON", "BILBAO", "SUSHI", "WEY", "BICEP", "CULO", "PLAYA", "CONCHA", "ECLIPSE", "PIN"];
+const grid = document.getElementById('grid');
+const lista = document.getElementById('lista');
+const celdas = [];
+let inicio = null;
+const halladas = new Set();
+
+filas.join('').split('').forEach((l, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = l;
+  b.addEventListener('click', () => tocar(i));
+  grid.append(b);
+  celdas.push(b);
+});
+palabras.forEach(p => {
+  const li = document.createElement('li');
+  li.id = 'p-' + p;
+  li.textContent = p;
+  lista.append(li);
+});
+
+function tocar(i) {
+  if (inicio === null) { inicio = i; celdas[i].classList.add('sel'); return; }
+  celdas[inicio].classList.remove('sel');
+  const r1 = Math.floor(inicio / N), c1 = inicio % N, r2 = Math.floor(i / N), c2 = i % N;
+  const dr = r2 - r1, dc = c2 - c1;
+  inicio = null;
+  if (!(dr === 0 || dc === 0 || Math.abs(dr) === Math.abs(dc))) return;
+  const pasos = Math.max(Math.abs(dr), Math.abs(dc));
+  const sr = Math.sign(dr), sc = Math.sign(dc);
+  const idx = [];
+  for (let k = 0; k <= pasos; k++) idx.push((r1 + sr * k) * N + c1 + sc * k);
+  const txt = idx.map(j => filas.join('')[j]).join('');
+  const rev = [...txt].reverse().join('');
+  const w = palabras.find(p => p === txt || p === rev);
+  if (w && !halladas.has(w)) {
+    halladas.add(w);
+    idx.forEach(j => celdas[j].classList.add('ok'));
+    document.getElementById('p-' + w).classList.add('hecho');
+    if (halladas.size === palabras.length) {
+      grid.classList.add('fin');
+      document.getElementById('fin').textContent = '¡Las has encontrado todas! Ahora lee las letras que quedan en rosa, de izquierda a derecha y de arriba abajo 💌';
+    }
+  }
+}
+</script>
+</body>
+</html>

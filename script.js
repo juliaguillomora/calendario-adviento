@@ -11,7 +11,11 @@ const sorpresas = {
     texto: "Hoy te he mentido, no he montado un belén, he montado 2.<br><br>He creado el belén oficial del Brownie Red Velvet Cheescake. Ya está todo preparado para que llegue mi ángel y que junto al caganet preparen el mejor brownie del universo😜.",
     imagen: "belen-red-velvet.jpg"
   },
-  4: "Hasta el Grinch necesita descansar después de un largo viaje en tren, hoy toca sesión de Spa junto a un vale de un Masajito💚",
+  4: {
+    texto: "Hasta el Grinch necesita descansar después de un largo viaje en tren, hoy toca sesión de Spa junto a un vale de un Masajito💚<br><br>Bueno aquí tienes otra prueba jeje",
+    enlace: "sopa.html",
+    textoEnlace: "Abrir sopa de letras 🧩"
+  },
   5: {
     texto: "Hoy te toca ración doble de algo verde, blandito y apetecible mientras ves la tele. Suena a chuche verdad?💚<br><br><br><br><br><br>Nunca más vas a pasar frío en los pies en esta casa!!! <br><br> SIX SEVEEEEN Aquí no hay nada que ver!",
     imagen: "67Grinch.png"
@@ -36,7 +40,10 @@ const sorpresas = {
     enlace: "https://canva.link/rz30c92y1w6lsv5",
     textoEnlace: "Ver presentación 💌"
   },
-  11: "Alto ahí Chicharrón!!",
+ 11: {
+    texto: "Enhorabuena! lo has conseguido! aquí tienes tu recompensa, espero que te lo hayas pasado bien y que no te hayas rallado mucho jeje.",
+    imagen: "pin.jpeg"
+  },
  12: {
     texto: "¡Día 12! Hoy toca resolver este puzle pregunta a pregunta para descubrir la imagen oculta 🧩✨ A ver cuánto tardas en completarlo pilla ...",
     enlace: "https://puzzel.org/es/mystery-picture/play?p=-P8Phez7uptXHMgyBSy9"
@@ -66,7 +73,12 @@ const sorpresas = {
     texto: "!Día 17¡ Estoy segura que 2027 va a ser un año increíble tan solo porque voy a estar contigo. Cuando pienso en todo lo que hemos hecho este año, solo me sale una sonrisa y se me inunda la mente de recuerdos bonitos y superfelices, desde vivir juntas cual matrimonio hasta el viaje de Bilbao hasta simplemente estar contigo cualquier día en cualquier momento. No puedo desear nada mejor en la vida. Y esque esto es lo que me encanta de estar contigo, que simplemente estando juntas, pintando en la playa o haciendo cualquier tontería,  me hace inmensamente FELIZ. Igualmente, le tengo qeu decir señorita que también disfruto de PLANAZOS, por eso  para este 2027, te dejo un pequeño bingo que espero cumplir juntas este nuevo año. Te amo muchisimo.",
     imagen: "bingo.png"
   },
-  18: "Pin",
+  18: {
+    texto: 'Hoy no hay regalo... por lo menos si no lo encuentras. Todo empieza aquí: <a href="https://www.youtube.com/watch?v=LzAu9zBxLEQ&t=3219s" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=LzAu9zBxLEQ</a> , concretamente en el minuto 53:39. Te recuerda a algo del día 2? Ala, empieza la búsqueda!!',
+    imagen: "nosotras.png",
+    enlace: "nosotras.png",
+    textoEnlace: "Ver foto en grande 🔍"
+  },
   19: "NOSE",
   20: "Entrada de cine",
   21: "Vale por un masaje",
@@ -98,7 +110,7 @@ const sellosDias = {
 
 // 2. CONTROL DE FECHA (Modo pruebas activado simulando el día 1)
 const simularPruebas = true;
-const diaSimulado = 17;
+const diaSimulado = 18;
 
 const fechaReal = new Date();
 // En JavaScript, diciembre es el mes 11 (enero = 0)
